@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20T22:52:18.677196+00:00",
+ "date": "2026-12-20T23:09:44.038904+00:00",
  "sources": [
   {
    "code": "reliefweb",
@@ -9,17 +9,17 @@
   {
    "code": "uncareers",
    "statut": "ok",
-   "detail": 465
+   "detail": 464
   },
   {
    "code": "pam",
    "statut": "ok",
-   "detail": 90
+   "detail": 89
   },
   {
    "code": "hcr",
    "statut": "ok",
-   "detail": 98
+   "detail": 84
   },
   {
    "code": "pnud",
@@ -49,12 +49,12 @@
   {
    "code": "oim",
    "statut": "ok",
-   "detail": 165
+   "detail": 162
   },
   {
    "code": "unicef",
    "statut": "ok",
-   "detail": 215
+   "detail": 216
   },
   {
    "code": "fao",
@@ -64,12 +64,12 @@
   {
    "code": "oms",
    "statut": "ok",
-   "detail": 63
+   "detail": 62
   },
   {
    "code": "oit",
    "statut": "ok",
-   "detail": 27
+   "detail": 22
   },
   {
    "code": "unesco",
@@ -84,7 +84,7 @@
   {
    "code": "unops",
    "statut": "ok",
-   "detail": 83
+   "detail": 74
   },
   {
    "code": "bm",
@@ -93,8 +93,8 @@
   },
   {
    "code": "bad",
-   "statut": "échec",
-   "detail": "aucune offre"
+   "statut": "ok",
+   "detail": 16
   }
  ]
 }
