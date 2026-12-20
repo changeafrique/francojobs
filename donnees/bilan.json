@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20T22:29:27.693032+00:00",
+ "date": "2026-12-20T22:52:18.677196+00:00",
  "sources": [
   {
    "code": "reliefweb",
@@ -9,7 +9,7 @@
   {
    "code": "uncareers",
    "statut": "ok",
-   "detail": 466
+   "detail": 465
   },
   {
    "code": "pam",
@@ -69,7 +69,7 @@
   {
    "code": "oit",
    "statut": "ok",
-   "detail": 20
+   "detail": 27
   },
   {
    "code": "unesco",
@@ -93,8 +93,8 @@
   },
   {
    "code": "bad",
-   "statut": "ok",
-   "detail": 16
+   "statut": "échec",
+   "detail": "aucune offre"
   }
  ]
 }
