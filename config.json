@@ -5,7 +5,8 @@
     "sous_titre": "Veille quotidienne des offres des Nations Unies, des banques de développement et des ONG",
     "url": "https://francojobs.org",
     "contact": "contact@francojobs.org",
-    "domaine": "francojobs.org"
+    "domaine": "francojobs.org",
+    "description": "FRANCOjobs rassemble chaque jour, en un seul endroit, les offres d'emploi des agences des Nations Unies, des banques de développement et des ONG dans les pays francophones. Chaque offre renvoie à l'annonce officielle : vous postulez directement auprès de l'organisation qui recrute, gratuitement."
   },
   "fiches_sans_date_limite_jours": 30,
   "pays": {

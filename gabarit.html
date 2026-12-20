@@ -63,6 +63,7 @@ main{padding:18px 0 10px}
 .tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
 h1{font-weight:400;font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:4px 0 6px;color:light-dark(#1d2f5e,#cfdaff)}
 .note{color:var(--doux);font-size:14px}
+.intro{max-width:78ch;margin:12px 0 2px;font-size:17px;line-height:1.5;color:var(--ink)}
 .demo{background:light-dark(#fff6e0,#2c2412);border:1px solid light-dark(#efd9a0,#5a4720);color:light-dark(#6b4a08,#f0d79a);padding:8px 12px;border-radius:4px;font-size:14px;margin:8px 0 4px}
 .puces{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .puces button{font:inherit;font-size:14px;border:1px solid var(--trait);background:var(--puce);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
@@ -87,11 +88,11 @@ h1{font-weight:400;font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:4px 0
 @media(max-width:600px){.cherche{max-width:none;flex-basis:100%}.offre{padding:10px 0}.offre a.t{font-size:18px}.logo{font-size:28px}.pager{font-size:14px}}
 </style>
 <main class="cadre">
-  {{BANDEAU_DEMO}}
   <div class="tete">
     <h1 id="titre">Offres d'emploi humanitaires dans les pays francophones</h1>
     <a class="note" href="flux.xml">Flux RSS</a>
   </div>
+  {{BANDEAU_DEMO}}
   <div class="puces" id="puces"></div>
   <div id="contenu"></div>
 </main>
