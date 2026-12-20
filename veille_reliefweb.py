@@ -423,7 +423,7 @@ def ecrire_html(fiches, chemin, conf, maintenant, demo, instantane=False):
         '<div class="demo">Aperçu de démonstration : les offres ci-dessous sont '
         "des exemples fictifs. La version réelle affichera les offres ReliefWeb du jour.</div>"
         if demo else (
-            f'<div class="demo">Instantané du {maintenant.strftime("%d/%m/%Y")} : {len(fiches)} offres actives '
+            f'<div class="demo">Mise à jour du {maintenant.strftime("%d/%m/%Y")} : {len(fiches)} offres actives '
             f'({len({f["organisation"] for f in fiches})} organisations, sources : ReliefWeb, UN Careers et {len({f["source"] for f in fiches if str(f.get("source","")).startswith("site de")})} sites d’agences et de banques de développement). '
             f"Par défaut, seuls les pays francophones sont affichés ; décochez le filtre pour tout voir.</div>"
             if instantane else "")
