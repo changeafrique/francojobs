@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITRE}}</title>
+<meta name="claude:search" content="Agrégateur d'offres d'emploi humanitaires publiées sur ReliefWeb, filtrées sur les pays francophones, à la manière de UNjobs. On parcourt les dernières offres en colonnes denses, par pays, par organisation ou par date limite proche, puis on ouvre l'annonce officielle. Bandeau bleu avec recherche et onglets, liste paginée sur fond blanc. Aussi appelé job board ou tableau des offres.">
+<meta name="description" content="{{SOUS_TITRE}}">
+<link rel="alternate" type="application/rss+xml" title="{{TITRE}}" href="flux.xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151d);--ink:light-dark(#1b2230,#e4e8ee);--doux:light-dark(#5f6b7a,#9aa6b5);--lien:light-dark(#1f3f99,#9db7ff);--trait:light-dark(#c9d0da,#2c3542);--bande:#3f57c9;--bande2:#3449ad;--accent:light-dark(#b3261e,#ff8a80);--puce:light-dark(#eef1fb,#1c2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,"Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--lien)}
+.cadre{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--bande);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:6px 6px;color:#fff}
+.barre{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{color:#fff;text-decoration:none;font-size:34px;letter-spacing:.01em;white-space:nowrap;line-height:1}
+.logo b{font-weight:700}.logo span{font-weight:300;font-family:"Courier New",monospace}
+.cherche{display:flex;flex:1 1 260px;max-width:340px}
+.cherche input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:0;border-radius:4px 0 0 4px;background:#fff;color:#1b2230}
+.cherche button{border:0;border-radius:0 4px 4px 0;background:#eceff4;padding:0 14px;cursor:pointer;color:#1b2230;display:grid;place-items:center;min-width:44px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:#333;background:#e7e9ee;text-decoration:none;padding:7px 20px;border-radius:999px;font-size:16px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+nav a:hover{background:#fff}
+nav a[aria-current=page]{background:#fff;color:var(--bande2);font-weight:700}
+.sous{background:var(--bande2);font-size:14px;color:#dfe5ff}
+.sous .cadre{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding-top:7px;padding-bottom:7px}
+.sous label{display:inline-flex;gap:7px;align-items:center;cursor:pointer;color:#fff}
+.sous input{width:17px;height:17px;margin:0}
+.sous .maj{margin-left:auto;color:#c3cdf7}
+</style>
+<header>
+  <div class="cadre barre">
+    <a class="logo" href="#dernieres" aria-label="{{TITRE}}, accueil"><b>FRANCO</b><span>jobs</span></a>
+    <form class="cherche" id="form-q" role="search">
+      <input id="q" type="search" placeholder="Rechercher un poste…" aria-label="Rechercher un poste">
+      <button type="submit" aria-label="Lancer la recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    </form>
+    <nav aria-label="Rubriques">
+      <a href="#dernieres" data-vue="dernieres">Dernières</a>
+      <a href="#pays" data-vue="pays">Pays</a>
+      <a href="#organisations" data-vue="organisations">Organisations</a>
+      <a href="#bientot" data-vue="bientot">Clôture proche</a>
+    </nav>
+  </div>
+  <div class="sous"><div class="cadre">
+    <label id="bloc-franco"><input type="checkbox" id="franco" checked> Pays francophones uniquement</label>
+    <label><input type="checkbox" id="fr"> Annonces en français</label>
+    <span class="maj">Mis à jour le {{MAJ}}</span>
+  </div></div>
+</header>
+
+<style>
+main{padding:18px 0 10px}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+h1{font-weight:400;font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:4px 0 6px;color:light-dark(#1d2f5e,#cfdaff)}
+.note{color:var(--doux);font-size:14px}
+.demo{background:light-dark(#fff6e0,#2c2412);border:1px solid light-dark(#efd9a0,#5a4720);color:light-dark(#6b4a08,#f0d79a);padding:8px 12px;border-radius:4px;font-size:14px;margin:8px 0 4px}
+.puces{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.puces button{font:inherit;font-size:14px;border:1px solid var(--trait);background:var(--puce);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.pager{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;text-align:center;margin:10px 0 12px;font-size:15px}
+.pager button{font:inherit;border:0;background:none;color:var(--lien);cursor:pointer;padding:8px;min-height:40px}
+.pager button:disabled{color:var(--trait);cursor:default}
+.pager span{color:var(--ink)}
+.offres{columns:3 330px;column-gap:0;column-rule:1px dotted var(--trait)}
+.offre{break-inside:avoid;padding:10px 20px 11px;border-bottom:1px dotted var(--trait);margin:0 0 0}
+.offre a.t{font-size:20px;line-height:1.22;text-decoration:none;display:block;margin-bottom:3px}
+.offre a.t:hover{text-decoration:underline}
+.offre .o{font-size:15px}
+.offre .d{font-size:15px;color:var(--doux)}
+.offre .d b{color:var(--accent);font-weight:400}
+.offre .fr{font-size:12px;background:var(--puce);color:var(--lien);border-radius:3px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.index{columns:3 260px;column-gap:28px;padding:4px 0}
+.index button{display:flex;justify-content:space-between;gap:10px;width:100%;break-inside:avoid;font:inherit;font-size:17px;text-align:left;border:0;border-bottom:1px dotted var(--trait);background:none;color:var(--lien);padding:9px 2px;cursor:pointer;min-height:44px}
+.index button:hover span:first-child{text-decoration:underline}
+.index button span:last-child{color:var(--doux);font-variant-numeric:tabular-nums}
+.index h2{column-span:all;font-size:15px;font-weight:700;color:var(--doux);margin:14px 0 4px}
+.vide{padding:40px 0;color:var(--doux);text-align:center}
+@media(max-width:600px){.cherche{max-width:none;flex-basis:100%}.offre{padding:10px 0}.offre a.t{font-size:18px}.logo{font-size:28px}.pager{font-size:14px}}
+</style>
+<main class="cadre">
+  {{BANDEAU_DEMO}}
+  <div class="tete">
+    <h1 id="titre">Offres d'emploi humanitaires dans les pays francophones</h1>
+    <a class="note" href="flux.xml">Flux RSS</a>
+  </div>
+  <div class="puces" id="puces"></div>
+  <div id="contenu"></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--trait);margin-top:26px;padding:18px 0 34px;color:var(--doux);font-size:14px}
+footer p{margin:0 0 8px;max-width:80ch}
+</style>
+<footer class="cadre">
+  <p>{{SOUS_TITRE}}. Les offres proviennent de <a href="https://reliefweb.int/jobs" rel="noopener">ReliefWeb</a>, service d'OCHA, de <a href="https://careers.un.org/" rel="noopener">UN Careers</a>, le portail de recrutement du Secrétariat des Nations Unies, et directement des portails de recrutement des agences et des banques de développement (PAM, HCR, UNICEF, PNUD, OIM, FAO, OMS, Banque mondiale, BAD, BID…). Chaque intitulé renvoie à l'annonce officielle : vérifiez les conditions et postulez uniquement par ce lien.</p>
+  <p><strong>Aucune organisation sérieuse ne demande de frais pour un recrutement.</strong> Signalez toute annonce suspecte à {{CONTACT}}.</p>
+</footer>
+
+<script>
+{
+const OFFRES = {{DONNEES}};
+const AUJ = new Date("{{AUJOURDHUI}}T00:00:00Z");
+const PAR_PAGE = 30;
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jours = (iso) => Math.round((new Date(iso + "T00:00:00Z") - AUJ) / 86400000);
+const dateCourte = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", {day:"numeric", month:"short", timeZone:"UTC"});
+const ilya = (iso) => { const n = -jours(iso); return n <= 0 ? "aujourd'hui" : n === 1 ? "hier" : `il y a ${n} jours`; };
+
+const etat = { vue: "dernieres", page: 0, pays: "", org: "" };
+const TITRES = {
+  dernieres: "Offres d'emploi humanitaires dans les pays francophones",
+  bientot: "Offres dont la date limite approche",
+  pays: "Offres par pays",
+  organisations: "Offres par organisation",
+};
+
+if (!OFFRES.some(o => o.francophone === false)) $("bloc-franco").style.display = "none";
+
+function base() {
+  const franco = $("franco").checked, fr = $("fr").checked;
+  const q = $("q").value.trim().toLowerCase();
+  return OFFRES.filter(x =>
+    (!franco || x.francophone !== false) && (!fr || x.etiquettes.length) &&
+    (!q || [x.titre, x.organisation, x.sigle, ...x.pays, ...x.villes].join(" ").toLowerCase().includes(q)));
+}
+
+function compter(liste, cle) {
+  const m = new Map();
+  liste.forEach(x => (cle === "pays" ? x.pays : [x.organisation]).forEach(k => m.set(k, (m.get(k) || 0) + 1)));
+  return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
+}
+
+function fiche(x) {
+  const lieu = [...x.villes, ...x.pays].join(", ");
+  const org = x.sigle && x.sigle !== x.organisation ? `${x.sigle} - ${x.organisation}` : x.organisation;
+  let lim = "";
+  if (x.date_limite) {
+    const n = jours(x.date_limite);
+    lim = n <= 3 ? ` · <b>clôture ${n <= 0 ? "aujourd'hui" : n === 1 ? "demain" : "dans " + n + " jours"}</b>` : ` · clôture le ${dateCourte(x.date_limite)}`;
+  }
+  return `<div class="offre">
+    <a class="t" href="${esc(x.lien)}" target="_blank" rel="noopener">${esc(x.titre)}</a>
+    <div class="o">${esc(org)}${x.niveau && x.source === "UN Careers" ? " · " + esc(x.niveau) : ""}${x.etiquettes.length ? '<span class="fr">FR</span>' : ""}</div>
+    <div class="d">${[lieu ? esc(lieu) : "", x.publiee ? "publiée " + ilya(x.publiee) : ""].filter(Boolean).join(" · ")}${lim}${x.source && !x.source.startsWith("site de") ? " · via " + esc(x.source) : ""}</div>
+  </div>`;
+}
+
+function liste(items) {
+  const total = items.length, pages = Math.max(1, Math.ceil(total / PAR_PAGE));
+  etat.page = Math.min(etat.page, pages - 1);
+  const debut = etat.page * PAR_PAGE, vue = items.slice(debut, debut + PAR_PAGE);
+  const pager = (id) => `<div class="pager" id="${id}">
+    <button data-p="0" ${etat.page === 0 ? "disabled" : ""}>« Début</button>
+    <button data-p="${etat.page - 1}" ${etat.page === 0 ? "disabled" : ""}>‹ Préc.</button>
+    <span>${total ? debut + 1 : 0} - ${debut + vue.length} sur ${total}</span>
+    <button data-p="${etat.page + 1}" ${etat.page >= pages - 1 ? "disabled" : ""}>Suiv. ›</button>
+    <button data-p="${pages - 1}" ${etat.page >= pages - 1 ? "disabled" : ""}>Fin »</button></div>`;
+  if (!total) return `<div class="vide">Aucune offre ne correspond à ces critères.</div>`;
+  return pager("p1") + `<div class="offres">${vue.map(fiche).join("")}</div>` + pager("p2");
+}
+
+function index(cle, items) {
+  const rangs = compter(items, cle);
+  if (!rangs.length) return `<div class="vide">Aucune offre ne correspond à ces critères.</div>`;
+  return `<div class="index">${rangs.map(([k, n]) =>
+    `<button data-${cle === "pays" ? "pays" : "org"}="${esc(k)}"><span>${esc(k)}</span><span>${n}</span></button>`).join("")}</div>`;
+}
+
+function afficher() {
+  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.vue === etat.vue) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+
+  let items = base();
+  const puces = [];
+  if (etat.pays) { items = items.filter(x => x.pays.includes(etat.pays)); puces.push(`<button data-retire="pays">Pays : ${esc(etat.pays)} ✕</button>`); }
+  if (etat.org) { items = items.filter(x => x.organisation === etat.org); puces.push(`<button data-retire="org">Organisation : ${esc(etat.org)} ✕</button>`); }
+  $("puces").innerHTML = puces.join("");
+
+  let html;
+  if (etat.vue === "pays" && !etat.pays) html = index("pays", items);
+  else if (etat.vue === "organisations" && !etat.org) html = index("org", items);
+  else {
+    if (etat.vue === "bientot") {
+      items = items.filter(x => x.date_limite).sort((a, b) => a.date_limite.localeCompare(b.date_limite));
+    } else {
+      items = [...items].sort((a, b) => (b.publiee || "").localeCompare(a.publiee || ""));
+    }
+    html = liste(items);
+  }
+  $("titre").textContent = etat.pays ? `Offres : ${etat.pays}` : etat.org ? `Offres : ${etat.org}` : TITRES[etat.vue];
+  $("contenu").innerHTML = html;
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  etat.vue = TITRES[h] ? h : "dernieres";
+  etat.page = 0; etat.pays = ""; etat.org = "";
+  afficher();
+}
+
+$("contenu").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.p !== undefined) { etat.page = +b.dataset.p; afficher(); $("titre").scrollIntoView({block: "start"}); }
+  else if (b.dataset.pays !== undefined) { etat.pays = b.dataset.pays; etat.page = 0; afficher(); }
+  else if (b.dataset.org !== undefined) { etat.org = b.dataset.org; etat.page = 0; afficher(); }
+});
+$("puces").addEventListener("click", e => {
+  const b = e.target.closest("button[data-retire]");
+  if (b) { etat[b.dataset.retire] = ""; etat.page = 0; afficher(); }
+});
+$("form-q").addEventListener("submit", e => { e.preventDefault(); etat.page = 0; afficher(); });
+$("q").addEventListener("input", () => { etat.page = 0; afficher(); });
+["franco", "fr"].forEach(id => $(id).addEventListener("change", () => { etat.page = 0; afficher(); }));
+addEventListener("hashchange", route);
+addEventListener("claude:export", e => e.detail.setRows("#contenu", base().map(x => ({
+  "Intitulé": x.titre, "Organisation": x.organisation, "Pays": x.pays.join(", "),
+  "Publiée": x.publiee || "", "Date limite": x.date_limite || "", "Source": x.source || "", "Lien": x.lien }))));
+route();
+}
+</script>
+</body>
+</html>

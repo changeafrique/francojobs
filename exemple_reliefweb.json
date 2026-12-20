@@ -1,0 +1,557 @@
+{
+ "_note": "Données fictives pour la démonstration (python veille_reliefweb.py --demo).",
+ "totalCount": 12,
+ "data": [
+  {
+   "id": "900001",
+   "fields": {
+    "title": "Coordinateur·rice Protection (H/F)",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Alliance Sahel Solidarité",
+      "shortname": "ASS"
+     }
+    ],
+    "country": [
+     {
+      "name": "Mali",
+      "iso3": "mli"
+     }
+    ],
+    "city": [
+     {
+      "name": "Mopti"
+     }
+    ],
+    "date": {
+     "created": "2026-12-17T00:00:00+00:00",
+     "closing": "2026-12-29T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "5-9 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Protection/Human Rights"
+     }
+    ],
+    "theme": [],
+    "body": "Excellente maîtrise du français exigée."
+   }
+  },
+  {
+   "id": "900002",
+   "fields": {
+    "title": "Senior RRM Officer",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Great Lakes Response Network",
+      "shortname": "GLRN"
+     }
+    ],
+    "country": [
+     {
+      "name": "Democratic Republic of the Congo",
+      "iso3": "cod"
+     }
+    ],
+    "city": [
+     {
+      "name": "Goma"
+     }
+    ],
+    "date": {
+     "created": "2026-12-19T00:00:00+00:00",
+     "closing": "2026-12-25T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "10+ years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Program/Project Management"
+     }
+    ],
+    "theme": [],
+    "body": "Fluency in French is required."
+   }
+  },
+  {
+   "id": "900003",
+   "fields": {
+    "title": "Chargé·e de suivi-évaluation et redevabilité (MEAL)",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Fonds Kasaï pour l'Enfance",
+      "shortname": "FKE"
+     }
+    ],
+    "country": [
+     {
+      "name": "Democratic Republic of the Congo",
+      "iso3": "cod"
+     }
+    ],
+    "city": [
+     {
+      "name": "Kananga"
+     }
+    ],
+    "date": {
+     "created": "2026-12-14T00:00:00+00:00",
+     "closing": "2027-01-03T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "3-4 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Monitoring and Evaluation"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  },
+  {
+   "id": "900004",
+   "fields": {
+    "title": "Cash and Voucher Assistance Specialist",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Humanity Bridge International",
+      "shortname": "HBI"
+     }
+    ],
+    "country": [
+     {
+      "name": "Chad",
+      "iso3": "tcd"
+     }
+    ],
+    "city": [
+     {
+      "name": "N'Djamena"
+     }
+    ],
+    "date": {
+     "created": "2026-12-18T00:00:00+00:00",
+     "closing": "2026-12-23T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Consultancy"
+     }
+    ],
+    "experience": [
+     {
+      "name": "5-9 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Program/Project Management"
+     }
+    ],
+    "theme": [],
+    "body": "Excellent command of French and English."
+   }
+  },
+  {
+   "id": "900005",
+   "fields": {
+    "title": "Responsable logistique régional",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Atlas Secours",
+      "shortname": "AS"
+     }
+    ],
+    "country": [
+     {
+      "name": "Burkina Faso",
+      "iso3": "bfa"
+     }
+    ],
+    "city": [
+     {
+      "name": "Ouagadougou"
+     }
+    ],
+    "date": {
+     "created": "2026-12-16T00:00:00+00:00",
+     "closing": "2027-01-10T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "5-9 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Logistics/Procurement"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  },
+  {
+   "id": "900006",
+   "fields": {
+    "title": "Gender and Inclusion Advisor",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Women First Coalition",
+      "shortname": "WFC"
+     }
+    ],
+    "country": [
+     {
+      "name": "Haiti",
+      "iso3": "hti"
+     }
+    ],
+    "city": [
+     {
+      "name": "Port-au-Prince"
+     }
+    ],
+    "date": {
+     "created": "2026-12-12T00:00:00+00:00",
+     "closing": "2027-01-01T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "5-9 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Advocacy/Communications"
+     }
+    ],
+    "theme": [],
+    "body": "French and Haitian Creole are an asset."
+   }
+  },
+  {
+   "id": "900007",
+   "fields": {
+    "title": "Stagiaire en coordination humanitaire",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Plateforme Humanitaire Ouest-Africaine",
+      "shortname": "PHOA"
+     }
+    ],
+    "country": [
+     {
+      "name": "Senegal",
+      "iso3": "sen"
+     }
+    ],
+    "city": [
+     {
+      "name": "Dakar"
+     }
+    ],
+    "date": {
+     "created": "2026-12-19T00:00:00+00:00",
+     "closing": "2027-01-15T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Internship"
+     }
+    ],
+    "experience": [
+     {
+      "name": "0-2 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Program/Project Management"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  },
+  {
+   "id": "900008",
+   "fields": {
+    "title": "Assistant·e administratif·ve et financier·e",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Santé pour Tous Centrafrique",
+      "shortname": "SPTC"
+     }
+    ],
+    "country": [
+     {
+      "name": "Central African Republic",
+      "iso3": "caf"
+     }
+    ],
+    "city": [
+     {
+      "name": "Bangui"
+     }
+    ],
+    "date": {
+     "created": "2026-12-15T00:00:00+00:00",
+     "closing": "2026-12-27T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "3-4 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Administration/Finance"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  },
+  {
+   "id": "900009",
+   "fields": {
+    "title": "Food Security Analyst",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Nourish Africa Partnership",
+      "shortname": "NAP"
+     }
+    ],
+    "country": [
+     {
+      "name": "Niger",
+      "iso3": "ner"
+     }
+    ],
+    "city": [
+     {
+      "name": "Niamey"
+     }
+    ],
+    "date": {
+     "created": "2026-12-17T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "5-9 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Monitoring and Evaluation"
+     }
+    ],
+    "theme": [],
+    "body": "Fluent in French."
+   }
+  },
+  {
+   "id": "900010",
+   "fields": {
+    "title": "Country Director",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Relief Horizons",
+      "shortname": "RH"
+     }
+    ],
+    "country": [
+     {
+      "name": "Lebanon",
+      "iso3": "lbn"
+     }
+    ],
+    "city": [
+     {
+      "name": "Beyrouth"
+     }
+    ],
+    "date": {
+     "created": "2026-12-18T00:00:00+00:00",
+     "closing": "2027-01-07T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "10+ years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Program/Project Management"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  },
+  {
+   "id": "900011",
+   "fields": {
+    "title": "Programme Officer, Nutrition",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Nourish Africa Partnership",
+      "shortname": "NAP"
+     }
+    ],
+    "country": [
+     {
+      "name": "Kenya",
+      "iso3": "ken"
+     }
+    ],
+    "city": [
+     {
+      "name": "Nairobi"
+     }
+    ],
+    "date": {
+     "created": "2026-12-18T00:00:00+00:00",
+     "closing": "2026-12-30T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "3-4 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Program/Project Management"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  },
+  {
+   "id": "900012",
+   "fields": {
+    "title": "Expired post (should be filtered)",
+    "url": "https://reliefweb.int/jobs",
+    "url_alias": "https://reliefweb.int/jobs",
+    "source": [
+     {
+      "name": "Atlas Secours",
+      "shortname": "AS"
+     }
+    ],
+    "country": [
+     {
+      "name": "Mali",
+      "iso3": "mli"
+     }
+    ],
+    "city": [
+     {
+      "name": "Bamako"
+     }
+    ],
+    "date": {
+     "created": "2026-11-20T00:00:00+00:00",
+     "closing": "2026-12-18T00:00:00+00:00"
+    },
+    "type": [
+     {
+      "name": "Job"
+     }
+    ],
+    "experience": [
+     {
+      "name": "3-4 years"
+     }
+    ],
+    "career_categories": [
+     {
+      "name": "Logistics/Procurement"
+     }
+    ],
+    "theme": [],
+    "body": ""
+   }
+  }
+ ]
+}

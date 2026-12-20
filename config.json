@@ -1,0 +1,51 @@
+{
+  "appname": "REMPLACER-PAR-VOTRE-APPNAME-APPROUVE",
+  "site": {
+    "titre": "FRANCOjobs : emplois humanitaires et de développement en pays francophones",
+    "sous_titre": "Veille quotidienne des offres des Nations Unies, des banques de développement et des ONG",
+    "url": "https://francojobs.org",
+    "contact": "contact@exemple.org",
+    "domaine": ""
+  },
+  "fiches_sans_date_limite_jours": 30,
+  "pays": {
+    "francais_langue_officielle": {
+      "ben": "Bénin",
+      "bdi": "Burundi",
+      "cmr": "Cameroun",
+      "caf": "République centrafricaine",
+      "tcd": "Tchad",
+      "com": "Comores",
+      "cog": "Congo",
+      "cod": "RD Congo",
+      "civ": "Côte d'Ivoire",
+      "dji": "Djibouti",
+      "gnq": "Guinée équatoriale",
+      "gab": "Gabon",
+      "gin": "Guinée",
+      "hti": "Haïti",
+      "mdg": "Madagascar",
+      "rwa": "Rwanda",
+      "sen": "Sénégal",
+      "syc": "Seychelles",
+      "tgo": "Togo",
+      "vut": "Vanuatu",
+      "bel": "Belgique",
+      "che": "Suisse",
+      "fra": "France",
+      "lux": "Luxembourg",
+      "mco": "Monaco",
+      "can": "Canada"
+    },
+    "francophonie_d_usage": {
+      "mli": "Mali",
+      "bfa": "Burkina Faso",
+      "ner": "Niger",
+      "mrt": "Mauritanie",
+      "mar": "Maroc",
+      "dza": "Algérie",
+      "tun": "Tunisie",
+      "lbn": "Liban"
+    }
+  }
+}

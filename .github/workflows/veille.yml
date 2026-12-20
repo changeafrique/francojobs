@@ -1,0 +1,58 @@
+# Collecte quotidienne de toutes les sources et publication du site sur GitHub Pages.
+# Tourne sur les serveurs de GitHub : aucun ordinateur personnel n'est nécessaire.
+name: Veille quotidienne
+
+on:
+  schedule:
+    - cron: "17 4 * * *"     # chaque jour vers 05:17 à Kinshasa (04:17 UTC)
+  workflow_dispatch: {}      # lancement manuel possible depuis l'onglet Actions
+
+permissions:
+  contents: write            # pour conserver les données de la veille dans le dépôt
+  pages: write
+  id-token: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installation
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Collecte des offres
+        run: python collecter.py --dossier donnees
+        continue-on-error: true   # une source en échec garde les données de la veille
+
+      - name: Génération du site
+        run: python veille_reliefweb.py --instantane donnees/src-*.json --sortie site
+
+      - name: Conservation des données collectées
+        run: |
+          git config user.name "veille-automatique"
+          git config user.email "veille@users.noreply.github.com"
+          git add donnees
+          git diff --cached --quiet || git commit -m "Veille du $(date -u +%F)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploiement
+        uses: actions/deploy-pages@v4
