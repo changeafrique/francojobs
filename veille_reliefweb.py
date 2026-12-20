@@ -431,7 +431,8 @@ def ecrire_html(fiches, chemin, conf, maintenant, demo, instantane=False):
     page = (
         gabarit.replace("{{TITRE}}", html.escape(conf["titre"]))
         .replace("{{SOUS_TITRE}}", html.escape(conf["sous_titre"]))
-        .replace("{{CONTACT}}", html.escape(conf["contact"]))
+        .replace(" Signalez toute annonce suspecte à {{CONTACT}}.",
+                 f" Signalez toute annonce suspecte à {html.escape(conf['contact'])}." if conf.get("contact") else "")
         .replace("{{MAJ}}", maintenant.strftime("%d/%m/%Y à %H:%M UTC"))
         .replace("{{AUJOURDHUI}}", maintenant.date().isoformat())
         .replace("{{BANDEAU_DEMO}}", bandeau)
