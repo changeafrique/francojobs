@@ -1,20 +1,20 @@
 {
- "date": "2026-12-21T05:17:14.870886+00:00",
+ "date": "2026-12-22T05:05:50.449872+00:00",
  "sources": [
   {
    "code": "reliefweb",
    "statut": "ok",
-   "detail": 1042
+   "detail": 1085
   },
   {
    "code": "uncareers",
    "statut": "ok",
-   "detail": 429
+   "detail": 481
   },
   {
    "code": "pam",
    "statut": "ok",
-   "detail": 87
+   "detail": 88
   },
   {
    "code": "hcr",
@@ -24,17 +24,17 @@
   {
    "code": "pnud",
    "statut": "ok",
-   "detail": 116
+   "detail": 132
   },
   {
    "code": "unfpa",
    "statut": "ok",
-   "detail": 46
+   "detail": 44
   },
   {
    "code": "onufemmes",
    "statut": "ok",
-   "detail": 35
+   "detail": 39
   },
   {
    "code": "oaci",
@@ -49,32 +49,32 @@
   {
    "code": "oim",
    "statut": "ok",
-   "detail": 162
+   "detail": 164
   },
   {
    "code": "unicef",
    "statut": "ok",
-   "detail": 213
+   "detail": 210
   },
   {
    "code": "fao",
    "statut": "ok",
-   "detail": 77
+   "detail": 76
   },
   {
    "code": "oms",
    "statut": "ok",
-   "detail": 63
+   "detail": 70
   },
   {
    "code": "oit",
-   "statut": "échec",
-   "detail": "Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://jobs.ilo.org/search/?q=&locale=fr_FR"
+   "statut": "ok",
+   "detail": 30
   },
   {
    "code": "unesco",
    "statut": "ok",
-   "detail": 75
+   "detail": 78
   },
   {
    "code": "bid",
@@ -84,17 +84,17 @@
   {
    "code": "unops",
    "statut": "ok",
-   "detail": 78
+   "detail": 82
   },
   {
    "code": "bm",
    "statut": "ok",
-   "detail": 68
+   "detail": 67
   },
   {
    "code": "bad",
    "statut": "ok",
-   "detail": 16
+   "detail": 13
   }
  ]
 }
