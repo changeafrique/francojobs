@@ -1,45 +1,45 @@
 {
- "date": "2026-12-23T05:05:06.428640+00:00",
+ "date": "2026-12-24T05:06:03.130291+00:00",
  "sources": [
   {
    "code": "reliefweb",
    "statut": "ok",
-   "detail": 720
+   "detail": 700
   },
   {
    "code": "uncareers",
    "statut": "ok",
-   "detail": 507
+   "detail": 495
   },
   {
    "code": "pam",
    "statut": "ok",
-   "detail": 92
+   "detail": 98
   },
   {
    "code": "hcr",
    "statut": "ok",
-   "detail": 88
+   "detail": 73
   },
   {
    "code": "pnud",
    "statut": "ok",
-   "detail": 137
+   "detail": 144
   },
   {
    "code": "unfpa",
    "statut": "ok",
-   "detail": 41
+   "detail": 49
   },
   {
    "code": "onufemmes",
    "statut": "ok",
-   "detail": 42
+   "detail": 39
   },
   {
    "code": "oaci",
    "statut": "ok",
-   "detail": 103
+   "detail": 101
   },
   {
    "code": "omm",
@@ -49,47 +49,47 @@
   {
    "code": "oim",
    "statut": "ok",
-   "detail": 179
+   "detail": 191
   },
   {
    "code": "unicef",
    "statut": "ok",
-   "detail": 219
+   "detail": 218
   },
   {
    "code": "fao",
    "statut": "ok",
-   "detail": 72
+   "detail": 69
   },
   {
    "code": "oms",
    "statut": "ok",
-   "detail": 66
+   "detail": 65
   },
   {
    "code": "oit",
    "statut": "ok",
-   "detail": 25
+   "detail": 26
   },
   {
    "code": "unesco",
    "statut": "ok",
-   "detail": 84
+   "detail": 87
   },
   {
    "code": "bid",
    "statut": "ok",
-   "detail": 5
+   "detail": 6
   },
   {
    "code": "unops",
    "statut": "ok",
-   "detail": 95
+   "detail": 99
   },
   {
    "code": "bm",
    "statut": "ok",
-   "detail": 95
+   "detail": 96
   },
   {
    "code": "bad",
