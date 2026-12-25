@@ -1,15 +1,15 @@
 {
- "date": "2026-12-25T17:16:00.911057+00:00",
+ "date": "2026-12-25T17:26:16.104413+00:00",
  "sources": [
   {
    "code": "reliefweb",
    "statut": "ok",
-   "detail": 920
+   "detail": 940
   },
   {
    "code": "uncareers",
    "statut": "ok",
-   "detail": 481
+   "detail": 480
   },
   {
    "code": "pam",
@@ -69,7 +69,7 @@
   {
    "code": "oit",
    "statut": "ok",
-   "detail": 28
+   "detail": 25
   },
   {
    "code": "unesco",
@@ -93,8 +93,8 @@
   },
   {
    "code": "bad",
-   "statut": "ok",
-   "detail": 12
+   "statut": "échec",
+   "detail": "aucune offre"
   },
   {
    "code": "vnu",
@@ -104,7 +104,7 @@
   {
    "code": "seae",
    "statut": "ok",
-   "detail": 16
+   "detail": 60
   },
   {
    "code": "expertisefrance",
