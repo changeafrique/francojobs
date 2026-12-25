@@ -1,15 +1,15 @@
 {
- "date": "2026-12-25T17:35:36.707491+00:00",
+ "date": "2026-12-25T17:44:41.961681+00:00",
  "sources": [
   {
    "code": "reliefweb",
    "statut": "ok",
-   "detail": 920
+   "detail": 1179
   },
   {
    "code": "uncareers",
    "statut": "ok",
-   "detail": 482
+   "detail": 481
   },
   {
    "code": "pam",
@@ -54,7 +54,7 @@
   {
    "code": "unicef",
    "statut": "ok",
-   "detail": 213
+   "detail": 212
   },
   {
    "code": "fao",
@@ -104,7 +104,7 @@
   {
    "code": "seae",
    "statut": "ok",
-   "detail": 16
+   "detail": 35
   },
   {
    "code": "expertisefrance",
