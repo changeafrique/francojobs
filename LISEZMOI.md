@@ -49,7 +49,9 @@ Le fichier `agences.py` lit les relevés faits sur les portails de recrutement d
 organisations (un fichier JSON par organisation, avec les champs `source`, `sigle` et
 `offres`). Portails couverts au 21/12/2026 : PAM et HCR (Workday) ; PNUD, UNFPA,
 ONU Femmes, OACI, OMM et OIM (Oracle) ; FAO et OMS (Taleo) ; OIT, UNESCO et BID
-(SuccessFactors) ; UNICEF ; UNOPS ; Banque mondiale ; BAD. Ce mode demande
+(SuccessFactors) ; UNICEF ; UNOPS ; Banque mondiale ; BAD.
+Ajoutés le 25/12/2026 : Volontaires des Nations Unies (VNU), Service européen pour l'action
+extérieure (délégations de l'UE et missions PSDC), Expertise France, Enabel, CICR et Union africaine. Ce mode demande
 `pip install -r requirements.txt`.
 
 Les offres présentes sur plusieurs sources sont dédoublonnées : la version du site de

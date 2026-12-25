@@ -53,6 +53,15 @@ SOURCES = [
     ("unops", "https://careers.unops.org/careersmarketplace/SearchJobs", "unopsCollect()", 2),
     ("bm", "https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup", "bmCollect()", 6),
     ("bad", "https://www.afdb.org/en/about-careers/current-vacancies", "badCollect()", 2),
+    # Volontariat ONU, coopération européenne et bilatérale, paix et sécurité, Union africaine
+    ("vnu", "https://app.unv.org/", "unvCollect()", 5),
+    ("seae", "https://www.eeas.europa.eu/eeas/vacancies_en", "seaeCollect()", 2),
+    ("expertisefrance", "https://expertise-france.gestmax.fr/search/list?lang=fr_FR",
+     "gestmaxCollect('Expertise France','Expertise France','expertisefrance')", 2),
+    ("enabel", "https://jobs.enabel.be/search/?q=&locale=fr_FR", "sfAutoCollect('Enabel','Enabel','enabel','fr_FR')", 2),
+    ("cicr", "https://careers.icrc.org/search/?q=&locale=fr_FR",
+     "sfAutoCollect('Comité international de la Croix-Rouge','CICR','cicr','fr_FR')", 3),
+    ("ua", "https://jobs.au.int/search/?q=&locale=en_US", "sfAutoCollect('Union africaine','UA','ua','en_US')", 3),
 ]
 
 

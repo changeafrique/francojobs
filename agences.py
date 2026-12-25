@@ -51,6 +51,9 @@ ALIAS = {
     "korea": "kor", "south korea": "kor", "north korea": "prk", "moldova": "mda",
     "venezuela": "ven", "czech republic": "cze", "macedonia": "mkd",
     "new caledonia": "ncl", "nouvelle-caledonie": "ncl", "jordanie": "jor",
+    "congo brazzaville": "cog", "democratic republic of the congo": "cod", "republic of the congo": "cog",
+    "central african republic": "caf", "syrian arab republic": "syr", "congo kinshasa": "cod", "drcongo": "cod", "rd du congo": "cod",
+    "global deployment option": None,
 }
 
 # Villes fréquentes pour les portails qui n'indiquent que la ville (UNOPS…).
@@ -130,6 +133,15 @@ def iso_depuis_texte(texte):
     return None
 
 
+def iso_par_mots(texte):
+    """Dernier recours : cherche un nom de pays présent comme mot dans un texte libre."""
+    t = " " + re.sub(r"[^a-z' ]", " ", _cle(texte)) + " "
+    for k in sorted((k for k in _INDEX if _INDEX[k] and len(k) >= 4), key=len, reverse=True):
+        if f" {k} " in t:
+            return _INDEX[k]
+    return None
+
+
 def lire_date_libre(texte):
     if not texte:
         return None
@@ -164,7 +176,9 @@ def date_jjmm(texte, mois_en_premier=False):
 # Portails dont la colonne « date » de la liste est la date de publication, pas la limite.
 SANS_DATE_LIMITE = {"OMS"}
 # Portails dont les dates jj/mm sont en fait au format américain mm/jj.
-DATES_US = {"BM"}
+DATES_US = {"BM", "VNU"}
+# Portails dont le lieu est souvent un nom de mission ou un titre : recherche du pays mot à mot.
+RECHERCHE_MOTS = {"SEAE"}
 
 
 def fiches_agence(chemin, pays_fr, maintenant, regex_fr, regex_es):
@@ -197,6 +211,12 @@ def fiches_agence(chemin, pays_fr, maintenant, regex_fr, regex_es):
                 iso = iso_depuis_texte(lieu)
                 if iso:
                     isos.append(iso)
+        if not isos and sigle in RECHERCHE_MOTS:
+            for indice in (o.get("lieux") or []) + (o.get("indices") or []):
+                iso = iso_depuis_texte(indice) or iso_par_mots(indice)
+                if iso:
+                    isos.append(iso)
+                    break
         isos = list(dict.fromkeys(isos))
         pays = [nom_fr(i) for i in isos]
 

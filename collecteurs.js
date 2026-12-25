@@ -25,6 +25,12 @@
 //  unops      https://careers.unops.org/careersmarketplace/SearchJobs            -> await unopsCollect()
 //  bm         https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup -> await bmCollect()   (attendre 3 s après le chargement)
 //  bad        https://www.afdb.org/en/about-careers/current-vacancies            -> await badCollect()
+//  vnu        https://app.unv.org/                                              -> await unvCollect()
+//  seae       https://www.eeas.europa.eu/eeas/vacancies_en                      -> await seaeCollect()
+//  expertisefrance https://expertise-france.gestmax.fr/search/list?lang=fr_FR   -> await gestmaxCollect('Expertise France','Expertise France','expertisefrance')
+//  enabel     https://jobs.enabel.be/search/?q=&locale=fr_FR                    -> await sfAutoCollect('Enabel','Enabel','enabel','fr_FR')
+//  cicr       https://careers.icrc.org/search/?q=&locale=fr_FR                  -> await sfAutoCollect('Comité international de la Croix-Rouge','CICR','cicr','fr_FR')
+//  ua         https://jobs.au.int/search/?q=&locale=en_US                       -> await sfAutoCollect('Union africaine','UA','ua','en_US')
 
 window.__jour = () => new Date().toISOString().slice(0, 10).replace(/-/g, '');
 window.__telecharger = (obj, code) => {
@@ -246,6 +252,114 @@ window.badCollect = async () => {
   const offres = brut.map(o => { const c = o.cols; return {id: o.lien.split('-').pop(), titre: o.titre, lien: o.lien, niveau: o.cons ? '' : c[1],
     type: o.cons ? (c[1] || 'Consultant') : 'Personnel', lieux: o.cons ? [] : [c[2]], debut: c[c.length - 2], fin: c[c.length - 1]}; });
   return {n: offres.length, fichier: __telecharger({source: 'Banque africaine de développement', sigle: 'BAD', recupere: new Date().toISOString(), offres}, 'bad')};
+};
+
+// ---------------------------------------------------------------- Volontaires des Nations Unies (app.unv.org, liste chargée par « Load more »)
+window.unvCollect = async () => {
+  await __pause(3000);
+  const bouton = () => [...document.querySelectorAll('button')].find(b => /load more|charger plus|voir plus/i.test(b.textContent));
+  let avant = -1;
+  for (let i = 0; i < 200; i++) {
+    const n = document.querySelectorAll('a[href*="/opportunities/"]').length;
+    const b = bouton(); if (!b || n === avant) break; avant = n; b.click();
+    for (let k = 0; k < 30; k++) { await __pause(300); if (document.querySelectorAll('a[href*="/opportunities/"]').length > n) break; }
+  }
+  const vus = new Set(); const offres = [];
+  document.querySelectorAll('a[href*="/opportunities/"]').forEach(a => {
+    const id = (a.getAttribute('href').match(/opportunities\/(\d+)/) || [])[1]; if (!id || vus.has(id)) return; vus.add(id);
+    const titre = a.querySelector('h3')?.textContent.trim() || '';
+    const l = a.innerText.split('\n').map(x => x.trim()).filter(Boolean);
+    const iDuree = l.findIndex(x => /^\d+\s*(months?|weeks?|days?|mois|semaines?|jours?)$/i.test(x));
+    const pays = iDuree > 0 ? l[iDuree - 1] : '';
+    const hote = l[l.indexOf(titre) + 1] || a.querySelector('h4')?.textContent.trim() || '';
+    const fin = l.find(x => /^\d{2}\/\d{2}\/\d{4}$/.test(x)) || null;
+    offres.push({id, titre: hote && hote !== pays ? `${titre} (${hote})` : titre, lien: location.origin + '/opportunities/' + id,
+      pays: pays ? [pays] : [], lieux: pays ? [pays] : [], fin, type: 'Volontaire ONU'});
+  });
+  return {n: offres.length, fichier: __telecharger({source: 'Programme des Volontaires des Nations Unies', sigle: 'VNU', recupere: new Date().toISOString(), offres}, 'vnu')};
+};
+
+// ---------------------------------------------------------------- Service européen pour l'action extérieure (délégations de l'UE, missions PSDC)
+window.seaeCollect = async () => {
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  const offres = []; const vus = new Set();
+  for (let p = 0; p < 40; p++) {
+    const doc = new DOMParser().parseFromString(await fetch('/eeas/vacancies_en?page=' + p).then(r => r.text()), 'text/html');
+    let ajout = 0;
+    doc.querySelectorAll('h3 a[href]').forEach(a => {
+      const lien = new URL(a.getAttribute('href'), location.origin).href; if (vus.has(lien)) return;
+      let c = a; for (let i = 0; i < 8 && c && !/Deadline/.test(c.textContent); i++) c = c.parentElement;
+      if (!c) return; const t = norm(c.textContent);
+      const categorie = (t.match(/Category\s+(.+?)\s+Deadline/) || [])[1] || '';
+      if (!categorie) return;  // marchés publics et appels d'offres : pas de catégorie d'emploi
+      vus.add(lien); ajout++;
+      const lieu = (t.match(/Location\s+(.+?)\s+(Category|Deadline)/) || [])[1] || '';
+      const deleg = (lien.match(/\/delegations\/([^/]+)\//) || [])[1];
+      const fin = (c.querySelector('time')?.textContent.trim() || (t.match(/Deadline\s+(\d{2}\.\d{2}\.\d{4})/) || [])[1] || '').replace(/\./g, '/') || null;
+      offres.push({id: lien.replace(/^.*\/([^/]+?)(_en)?$/, '$1'), titre: norm(a.textContent), lien, type: categorie,
+        lieux: [lieu].filter(Boolean), indices: [deleg ? deleg.replace(/-/g, ' ') : '', norm(a.textContent)].filter(Boolean), fin});
+    });
+    if (!ajout) break;
+    await __pause(300);
+  }
+  return {n: offres.length, fichier: __telecharger({source: "Service européen pour l'action extérieure (UE)", sigle: 'SEAE', recupere: new Date().toISOString(), offres}, 'seae')};
+};
+
+// ---------------------------------------------------------------- Gestmax / Kioskemploi (Expertise France)
+window.gestmaxCollect = async (org, sigle, code) => {
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  const offres = []; const vus = new Set();
+  for (let p = 1; p <= 60; p++) {
+    const url = p === 1 ? '/search/list?lang=fr_FR' : `/search/list/page-${p}?lang=fr_FR`;
+    const doc = new DOMParser().parseFromString(await fetch(url).then(r => r.text()), 'text/html');
+    let ajout = 0;
+    doc.querySelectorAll('h2').forEach(h => {
+      const a = h.closest('a[href]'); if (!a) return;
+      const lien = new URL(a.getAttribute('href'), location.origin).href.split('?')[0]; if (vus.has(lien)) return;
+      let c = a; for (let i = 0; i < 6 && c && !/Date limite|Deadline/i.test(c.textContent); i++) c = c.parentElement;
+      if (!c) return; vus.add(lien); ajout++;
+      const forts = [...c.querySelectorAll('strong')].map(s => norm(s.textContent)).filter(Boolean);
+      const t = norm(c.textContent);
+      const apres = forts.length ? (t.split(forts[forts.length - 1]).pop() || '') : '';
+      const titre = norm(h.textContent).replace(/\s*\((Nouvelle fenêtre|New window)\)\s*$/i, '');
+      offres.push({id: (lien.match(/gestmax\.fr\/(\d+)\//) || [])[1] || lien, titre, lien,
+        pays: forts[1] ? [forts[1]] : [], lieux: [forts[2] ? `${forts[2]}, ${forts[1]}` : (forts[1] || '')].filter(Boolean),
+        type: norm(apres.split(/Secteurs|Sectors/)[0]), fin: (t.match(/(?:Date limite de candidature|Deadline)\s*:\s*(\d{2}\/\d{2}\/\d{4})/i) || [])[1] || null});
+    });
+    if (!ajout) break;
+    await __pause(300);
+  }
+  return {n: offres.length, fichier: __telecharger({source: org, sigle, recupere: new Date().toISOString(), offres}, code)};
+};
+
+// ---------------------------------------------------------------- SuccessFactors, mise en page inconnue (Enabel, CICR, Union africaine)
+// Essaie le tableau classique, puis l'API, puis la lecture des cartes d'offres.
+window.sfAutoCollect = async (org, sigle, code, locale) => {
+  const ok = () => window.__resultat && window.__resultat.sigle === sigle && (window.__resultat.offres || []).length;
+  window.__resultat = null;
+  try { await sfTableCollect(org, sigle, code, locale); if (ok()) return {n: __resultat.offres.length}; } catch (e) {}
+  try { await sfApiCollect(org, sigle, code, [locale]); if (ok()) return {n: __resultat.offres.length}; } catch (e) {}
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  const offres = []; const vus = new Set();
+  const lire = doc => { let ajout = 0;
+    doc.querySelectorAll('a[href*="/job/"]').forEach(a => {
+      const lien = new URL(a.getAttribute('href'), location.origin).href; if (vus.has(lien) || !norm(a.textContent)) return;
+      vus.add(lien); ajout++;
+      let c = a; for (let i = 0; i < 6 && c && !/\d{2}\/\d{2}\/\d{4}|Pays|Country|Location|Lieu/.test(c.textContent); i++) c = c.parentElement;
+      const t = norm(c ? c.textContent : '');
+      const champ = re => (t.match(re) || [])[1] || '';
+      const pays = champ(/(?:Pays|Country)\s+(.+?)\s+(?:Localisation|Location|Lieu|Domaine|Type|Date|$)/);
+      const lieu = champ(/(?:Localisation|Location|Lieu)\s+(.+?)\s+(?:Domaine|Type|Date|Field|Contract|$)/);
+      const dates = t.match(/\d{2}\/\d{2}\/\d{4}/g) || [];
+      offres.push({id: (lien.match(/\/(\d+)\/?$/) || [])[1] || lien, titre: norm(a.textContent), lien, pays: pays ? [pays] : [], lieux: [lieu || pays].filter(Boolean),
+        type: champ(/(?:Type de contrat|Contract type)\s+(.+?)\s+(?:Date|$)/), fin: dates[dates.length - 1] || null});
+    }); return ajout; };
+  for (let s = 0; s < 1000; s += 25) {
+    const doc = new DOMParser().parseFromString(await fetch(`/search/?q=&locale=${locale}&startrow=${s}`).then(r => r.text()), 'text/html');
+    if (!lire(doc)) break;
+  }
+  if (!offres.length) lire(document);
+  return {n: offres.length, fichier: __telecharger({source: org, sigle, recupere: new Date().toISOString(), offres}, code)};
 };
 
 'collecteurs chargés';

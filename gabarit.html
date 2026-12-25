@@ -286,12 +286,12 @@ const TUILES = [
 const CONTRATS = ["Staff international","Staff national","Services généraux","Consultance","Stage","Volontariat","Non précisé"];
 function contrat(x) {
   const t = sans([x.type, x.niveau, x.titre].join(" | "));
-  if (/intern|stagiaire|\bstage\b|tirocinio|pasant|fellowship|\bi-1\b/.test(t)) return "Stage";
-  if (/consult|\(ic\/ssa\)|vacataire|retainer|\bcon\b|\bssa\b/.test(t)) return "Consultance";
-  if (/volunt|benevol|\bunv\b|\bvnu\b/.test(t)) return "Volontariat";
+  if (/intern|stagiaire|\bstage\b|tirocinio|pasant|fellowship|\bi-1\b|trainee/.test(t)) return "Stage";
+  if (/consult|\(ic\/ssa\)|vacataire|retainer|\bcon\b|\bssa\b|prestation/.test(t)) return "Consultance";
+  if (/volunt|volont|benevol|\bunv\b|\bvnu\b|junior/.test(t)) return "Volontariat";
   if (/\bg-?[1-7]\b|general service/.test(t)) return "Services généraux";
-  if (/\bno-?[a-d]\b|\bno[abcd]\b|national officer|national psa|fta local|ta local|\blsc\b|national applicants|staff national/.test(t)) return "Staff national";
-  if (/\bp-?[1-5]\b|\bd-?[12]\b|\bfs-?\d\b|international|professional|ip\d/.test(t)) return "Staff international";
+  if (/\bno-?[a-d]\b|\bno[abcd]\b|national officer|national psa|fta local|ta local|\blsc\b|national applicants|staff national|local agent|agent local|^national\b/.test(t)) return "Staff national";
+  if (/\bp-?[1-5]\b|\bd-?[12]\b|\bfs-?\d\b|international|professional|ip\d|contract agent|temporary agent|csdp|seconded|expatri|cddu/.test(t)) return "Staff international";
   return "Non précisé";
 }
 const DOMAINES = [
@@ -314,14 +314,15 @@ function domaine(x) {
   for (const [nom, re] of DOMAINES) if (re.test(t)) return nom;
   return "Autres";
 }
-const ONU = /nations unies|united nations|\bun\b|unicef|unhcr|undp|unops|unfpa|unesco|unrwa|unaids|\bwfp\b|\biom\b|organization for migration|organisation internationale pour les migrations|world food|world health|\bfao\b|\bilo\b|ocha|onu|programme alimentaire|haut-commissariat|fonds des nations|bureau des nations|organisation mondiale|organisation de l'aviation|organisation internationale du travail|commission economique|economic commission|monusco|minusca|undrr/;
+const ONU = /nations unies|united nations|\bun\b|unicef|unhcr|undp|unops|unfpa|unesco|unrwa|unaids|\bwfp\b|\biom\b|organization for migration|organisation internationale pour les migrations|world food|world health|\bfao\b|\bilo\b|ocha|onu|programme alimentaire|haut-commissariat|fonds des nations|bureau des nations|organisation mondiale|organisation de l'aviation|organisation internationale du travail|organisation meteorologique|commission economique|economic commission|monusco|minusca|undrr/;
 function famille(x) {
   const s = sans([x.sigle, x.organisation, x.source].join(" "));
   if (/\bbad\b|\bbm\b|\bbid\b|banque|world bank|development bank/.test(s)) return "Banques de développement";
-  if (x.source === "UN Careers" || ONU.test(s) || (x.source || "").startsWith("site de")) return "Système des Nations Unies";
+  if (/\b(seae|enabel|expertise france|giz|afd|luxdev|oif|francophonie|union africaine|african union|\bua\b|cedeao|ecowas)\b|union europeenne|action exterieure/.test(s)) return "Coopération, UE et Union africaine";
+  if (x.source === "UN Careers" || ONU.test(s) || x.sigle === "VNU") return "Système des Nations Unies";
   return "ONG et autres";
 }
-const FAMILLES = ["Système des Nations Unies","ONG et autres","Banques de développement"];
+const FAMILLES = ["Système des Nations Unies","Coopération, UE et Union africaine","ONG et autres","Banques de développement"];
 
 const ACTIVES = OFFRES.filter(x => !x.date_limite || x.date_limite >= AUJ).map(x => ({...x, _c: contrat(x), _d: domaine(x), _f: famille(x),
   _txt: sans([x.titre, x.organisation, x.sigle, ...x.pays, ...x.villes].join(" "))}));
