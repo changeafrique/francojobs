@@ -267,8 +267,8 @@ window.unvCollect = async () => {
   const vus = new Set(); const offres = [];
   document.querySelectorAll('a[href*="/opportunities/"]').forEach(a => {
     const id = (a.getAttribute('href').match(/opportunities\/(\d+)/) || [])[1]; if (!id || vus.has(id)) return; vus.add(id);
-    const titre = a.querySelector('h3')?.textContent.trim() || '';
-    const l = a.innerText.split('\n').map(x => x.trim()).filter(Boolean);
+    const titre = (a.querySelector('h3')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const l = a.innerText.split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(x => x && !/^(onsite|remote|hybrid|sur site|à distance|hybride)$/i.test(x));
     const iDuree = l.findIndex(x => /^\d+\s*(months?|weeks?|days?|mois|semaines?|jours?)$/i.test(x));
     const pays = iDuree > 0 ? l[iDuree - 1] : '';
     const hote = l[l.indexOf(titre) + 1] || a.querySelector('h4')?.textContent.trim() || '';
