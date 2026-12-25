@@ -1,10 +1,10 @@
 {
- "date": "2026-12-25T16:02:21.343973+00:00",
+ "date": "2026-12-25T17:16:00.911057+00:00",
  "sources": [
   {
    "code": "reliefweb",
    "statut": "ok",
-   "detail": 1060
+   "detail": 920
   },
   {
    "code": "uncareers",
@@ -69,7 +69,7 @@
   {
    "code": "oit",
    "statut": "ok",
-   "detail": 25
+   "detail": 28
   },
   {
    "code": "unesco",
@@ -95,6 +95,36 @@
    "code": "bad",
    "statut": "ok",
    "detail": 12
+  },
+  {
+   "code": "vnu",
+   "statut": "ok",
+   "detail": 135
+  },
+  {
+   "code": "seae",
+   "statut": "ok",
+   "detail": 16
+  },
+  {
+   "code": "expertisefrance",
+   "statut": "ok",
+   "detail": 195
+  },
+  {
+   "code": "enabel",
+   "statut": "ok",
+   "detail": 16
+  },
+  {
+   "code": "cicr",
+   "statut": "ok",
+   "detail": 98
+  },
+  {
+   "code": "ua",
+   "statut": "ok",
+   "detail": 10
   }
  ]
 }
